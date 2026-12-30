@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Nayem — a developer passionate about creating thoughtful digital experiences.">
+  <title>About Me | Nayem</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#111827',
+            accent: '#6366f1'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-700 antialiased">
+  <main class="min-h-screen">
+    <section class="mx-auto max-w-6xl px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
+      <div class="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+        <div class="relative mx-auto w-full max-w-md">
+          <div class="absolute -inset-4 rounded-[2.5rem] rotate-3 bg-indigo-100"></div>
+          <div class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-indigo-500 to-violet-600 p-10 shadow-2xl shadow-indigo-200">
+            <div class="absolute -right-12 -top-12 h-40 w-40 rounded-full border-[28px] border-white/10"></div>
+            <div class="relative flex min-h-80 flex-col justify-end">
+              <p class="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-indigo-100">Hello, I'm</p>
+              <h1 class="text-5xl font-bold tracking-tight text-white">Nayem.</h1>
+              <p class="mt-4 max-w-xs text-lg leading-relaxed text-indigo-100">A curious developer building useful and enjoyable things for the web.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-indigo-600">A little about me</p>
+          <h2 class="text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">Turning ideas into thoughtful digital experiences.</h2>
+          <p class="mt-6 text-lg leading-8">
+            I'm Nayem, a developer who enjoys solving problems and learning new technologies. I care about clean design, simple interactions, and writing code that is easy to understand and maintain.
+          </p>
+          <p class="mt-4 text-lg leading-8">
+            When I'm not working on a project, you'll usually find me exploring new tools, sharpening my skills, or getting inspired by creative work around the web.
+          </p>
+
+          <div class="mt-9 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <p class="text-2xl font-bold text-ink">Curious</p>
+              <p class="mt-1 text-sm">Always learning something new.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <p class="text-2xl font-bold text-ink">Creative</p>
+              <p class="mt-1 text-sm">Finding clear, simple solutions.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <p class="text-2xl font-bold text-ink">Driven</p>
+              <p class="mt-1 text-sm">Focused on meaningful progress.</p>
+            </div>
+          </div>
+
+          <div class="mt-10 flex flex-wrap gap-3">
+            <a href="mailto:hello@example.com" class="rounded-full bg-ink px-6 py-3 font-semibold text-white transition hover:bg-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-200">Say hello</a>
+            <a href="#interests" class="rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-ink transition hover:border-indigo-300 hover:text-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-100">Explore my interests</a>
+          </div>
+        </div>
+      </div>
+
+      <section id="interests" class="mt-24 border-t border-slate-200 pt-12">
+        <h2 class="text-2xl font-bold text-ink">What I enjoy</h2>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <span class="rounded-full bg-white px-5 py-2.5 text-sm font-medium shadow-sm ring-1 ring-slate-200">Web development</span>
+          <span class="rounded-full bg-white px-5 py-2.5 text-sm font-medium shadow-sm ring-1 ring-slate-200">UI design</span>
+          <span class="rounded-full bg-white px-5 py-2.5 text-sm font-medium shadow-sm ring-1 ring-slate-200">Problem solving</span>
+          <span class="rounded-full bg-white px-5 py-2.5 text-sm font-medium shadow-sm ring-1 ring-slate-200">Continuous learning</span>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
