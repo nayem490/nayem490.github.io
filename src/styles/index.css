@@ -1,6 +1,4 @@
-@import "tailwindcss" source(none);
-@source "../index.html";
-@source "../js/main.js";
+@import "tailwindcss";
 
 /* ───────────── Design tokens ───────────── */
 @theme {
@@ -65,7 +63,7 @@
 
   /* Cards */
   .card { @apply rounded-card border border-line bg-surface p-6; }
-  .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lift; }
+  .card-hover { @apply transition-[border-color,box-shadow] duration-200 hover:border-primary/50 hover:shadow-lift; }
   .on-dark .card { @apply border-line-dark bg-ink-2; }
   .on-dark .card-hover { @apply hover:border-signal/60; }
   .card-title { @apply text-xl font-semibold leading-snug; }
@@ -97,19 +95,7 @@
   .pipe-node:not(:last-child)::after { content: ""; @apply absolute left-6 top-full h-3 w-px bg-signal md:left-full md:top-1/2 md:h-px md:w-6; }
 }
 
-/* Entrance motion: opt-in (JS present and motion allowed) */
-@media (prefers-reduced-motion: no-preference) {
-  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
-  .js .reveal.is-visible { opacity: 1; transform: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-/* Without JS the menu stays visible and the toggle is hidden */
-html:not(.js) [data-menu-toggle], html:not(.js) [data-replay] { display: none; }
-@media (width < 64rem) {
-  html.js [data-menu]:not(.is-open) { display: none; }
-  html:not(.js) header { position: static; }
-  html:not(.js) header .container-page { flex-wrap: wrap; }
 }

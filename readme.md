@@ -1,45 +1,44 @@
 # Developer portfolio
 
-Static site: HTML5, Tailwind CSS v4 and vanilla JavaScript. No runtime dependencies.
+React, TypeScript, Vite, Tailwind CSS v4, Framer Motion and Lucide React.
 
-## Run it
-Open `index.html`. The compiled stylesheet is included.
-
-To change styles (Node 20+):
-
+## Run it (Node 22+)
     npm install
-    npm run dev     # rebuild while editing
-    npm run build   # minified build before deploying
+    npm run dev       # local development
+    npm run build     # type-check and build into dist/
+    npm run preview   # serve the production build
 
-Run a build after adding any new Tailwind class to `index.html`.
+Deploy the `dist/` folder. It uses relative paths, so a subfolder (GitHub Pages) works.
 
 ## Fill in your details
 | What | Where |
 |---|---|
-| Name | Replace every `Your Name` in `index.html` (title, meta, nav, hero, footer) |
-| Email, GitHub, LinkedIn, resume, project links | `LINKS` at the top of `js/main.js` |
-| Resume file | `assets/documents/resume.pdf`, then set `LINKS.resume` |
-| Project text | Search `placeholder-text` in `index.html`; remove that span's class once filled |
-| Project screenshots | Replace `assets/images/<project>.svg` (16:10) and update the `alt` text |
-| Social preview | `assets/images/og-image.png` still says "Your Name"; replace it and use an absolute URL in `og:image` |
+| Name, headline, availability, email, profiles, resume, domain | `src/data/site.ts` |
+| Project text and links | `src/data/projects.ts` |
+| Project screenshots | Put 16:10 images in `public/images/`, update `image` in `projects.ts` |
+| Other copy | `src/data/`; section intros are in `src/sections/` |
+| Social preview | Replace `public/images/og-image.png` (still says "Your Name") |
 
-Empty links show as dashed, non-clickable controls, so nothing points nowhere.
-Check the About text and the availability badge: they are drafts written in your voice.
+Empty links render as dashed, non-clickable controls.
 
 ## Structure
-    index.html          Page markup, one block per section, inline SVG icon sprite
-    css/input.css       Design tokens (@theme) and reusable components
-    css/output.css      Compiled; do not edit
-    js/main.js          Links, mobile menu, active nav, hero trace, scroll reveal
-    assets/             Fonts, images, icons, documents
+    src/
+      components/ui/       Icon, ActionLink, Card, SectionHeading, Reveal
+      components/layout/   Header, NavLinks, MobileMenu, Section, Footer
+      sections/            One component per page section, plus its parts
+      hooks/               Active section, dismissable menu, step sequence
+      lib/                 Class names, shared motion variants
+      data/                All content
+      styles/index.css     Design tokens and component classes
 
-## Design system
-- Colours: paper `#f4f6f9`, ink `#0c1426`, primary `#2747d9`, signal `#6fe3c4` (dark surfaces)
-- Type: Bricolage Grotesque (headings), Instrument Sans (body), JetBrains Mono (code only)
-- Layout: `.container-page` (max 72rem), `.section`, `.section-head`
-- Components: `.btn`, `.card`, `.icon`, `.icon-btn`, `.nav-link`
-- Radius: 0.5rem controls, 0.875rem cards
+## Motion
+Shared timing and variants live in `src/lib/motion.ts`. With reduced motion
+enabled, entrances are skipped and the hero trace shows complete.
+
+## Note on SEO
+Title, description and Open Graph tags are written into the HTML at build time.
+The page body is rendered in the browser; if search ranking matters a lot,
+add prerendering.
 
 ## Credits
-Brand icons from Simple Icons (CC0; logos remain their owners' trademarks).
-Fonts are under the SIL Open Font License (see `assets/fonts/`).
+Logo paths from Simple Icons (CC0; marks belong to their owners). Fonts: SIL OFL.
