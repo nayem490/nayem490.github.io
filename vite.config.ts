@@ -10,7 +10,7 @@ function siteMeta(): Plugin {
     SITE_TITLE: `${site.name} | ${site.role}`,
     SITE_DESCRIPTION: site.description,
     SITE_HEADLINE: site.headline,
-    OG_IMAGE: `${site.url ? site.url.replace(/\/$/, "") + "/" : "./"}images/og-image.png`,
+    OG_IMAGE: `${site.url ? site.url.replace(/\/$/, "") + "/" : "/"}images/og-image.png`,
   };
   return {
     name: "site-meta",
@@ -19,6 +19,6 @@ function siteMeta(): Plugin {
 }
 
 export default defineConfig({
-  base: "./", // works at a domain root or in a subfolder such as GitHub Pages
+  base: "/", // USERNAME.github.io is served from the domain root
   plugins: [react(), tailwindcss(), siteMeta()],
 });
