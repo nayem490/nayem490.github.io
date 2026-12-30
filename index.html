@@ -1,21 +1,1227 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>__SITE_TITLE__</title>
-    <meta name="description" content="__SITE_DESCRIPTION__" />
-    <meta name="theme-color" content="#0c1426" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="__SITE_TITLE__" />
-    <meta property="og:description" content="__SITE_HEADLINE__" />
-    <meta property="og:image" content="__OG_IMAGE__" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript><p style="padding: 2rem">This portfolio needs JavaScript to display.</p></noscript>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============ SEO ============ -->
+  <title>Alex Rivera — AI Software Developer</title>
+  <meta name="description" content="AI-focused software developer building LLM-powered applications, RAG systems, and scalable backend architecture." />
+  <meta name="author" content="Alex Rivera" />
+  <meta name="theme-color" content="#0A0C10" />
+  <link rel="canonical" href="https://example.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alex Rivera — AI Software Developer" />
+  <meta property="og:description" content="Building intelligent systems and scalable software — LLM integration, RAG architecture, and reliable backend engineering." />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:image" content="assets/images/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alex Rivera — AI Software Developer" />
+  <meta name="twitter:description" content="Building intelligent systems and scalable software." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0C10'/%3E%3Cpath d='M9 22 16 10l7 12' stroke='%238B93FF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg:       '#0A0C10',
+            surface:  '#11141A',
+            surface2: '#161A22',
+            line:     'rgba(255,255,255,0.08)',
+            ink:      '#E9EBF2',
+            muted:    '#8B93A7',
+            faint:    '#5A6273',
+            accent:   { DEFAULT: '#8B93FF', soft: '#A9AFFF', deep: '#5A61D6' },
+            cyan:     '#5ED3DC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          maxWidth: { shell: '1200px' }
+        }
+      }
+    };
+  </script>
+
+  <!-- ============ BASE STYLES ============ -->
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: #0A0C10;
+      color: #E9EBF2;
+      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection { background: rgba(139, 147, 255, 0.28); }
+
+    /* Subtle technical grid backdrop */
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .grid-bg-sm { background-size: 22px 22px; }
+
+    .grid-fade {
+      -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 32%, #000 28%, transparent 100%);
+              mask-image: radial-gradient(ellipse 62% 58% at 50% 32%, #000 28%, transparent 100%);
+    }
+
+    /* Navigation */
+    .nav-link {
+      position: relative;
+      display: inline-block;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 450;
+      color: #8B93A7;
+      transition: color .2s ease, background-color .2s ease;
+    }
+    .nav-link:hover { color: #E9EBF2; background: rgba(255,255,255,0.04); }
+    .nav-link.active { color: #E9EBF2; }
+    .nav-link:focus-visible {
+      outline: 2px solid #8B93FF;
+      outline-offset: 2px;
+    }
+    @media (min-width: 768px) {
+      .nav-link.active::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 1px;
+        width: 4px;
+        height: 4px;
+        border-radius: 9999px;
+        background: #8B93FF;
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity .75s cubic-bezier(.16, 1, .3, 1),
+        transform .75s cubic-bezier(.16, 1, .3, 1);
+      transition-delay: var(--d, 0ms);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* SVG flow animation */
+    .flow {
+      stroke-dasharray: 3 7;
+      animation: flow 7s linear infinite;
+    }
+    @keyframes flow { to { stroke-dashoffset: -120; } }
+
+    .pulse-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nodePulse 4s ease-in-out infinite;
+    }
+    @keyframes nodePulse {
+      0%, 100% { opacity: .25; transform: scale(.9); }
+      50%      { opacity: .8;  transform: scale(1.15); }
+    }
+
+    /* Focus visibility */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #8B93FF;
+      outline-offset: 3px;
+      border-radius: 0.5rem;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .flow, .pulse-node { animation: none !important; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased">
+
+  <!-- Skip link -->
+  <a href="#main"
+     class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-bg">
+    Skip to content
+  </a>
+
+  <!-- ============================================================
+       SECTION 01 — NAVIGATION
+  ============================================================= -->
+  <header id="siteHeader" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="border-b border-transparent transition-colors duration-300" id="navBorder">
+      <div class="mx-auto flex h-16 max-w-shell items-center justify-between px-6">
+
+        <!-- Brand -->
+        <a href="#home" class="group flex items-center gap-2.5" aria-label="Home">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white/[0.03] transition-colors duration-300 group-hover:border-accent/40">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 18 12 6l7 12" stroke="#8B93FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <!-- Replace with your name -->
+          <span class="text-sm font-medium tracking-tight text-ink">Alex Rivera</span>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden items-center gap-0.5 md:flex" aria-label="Primary">
+          <a href="#home"      data-nav class="nav-link">Home</a>
+          <a href="#about"     data-nav class="nav-link">About</a>
+          <a href="#expertise" data-nav class="nav-link">Expertise</a>
+          <a href="#ai"        data-nav class="nav-link">AI Engineering</a>
+          <a href="#projects"  data-nav class="nav-link">Projects</a>
+          <a href="#approach"  data-nav class="nav-link">Approach</a>
+          <a href="#contact"   data-nav class="nav-link">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <!-- Resume CTA -->
+          <a href="assets/documents/resume.pdf" download
+             class="hidden items-center gap-1.5 rounded-lg border border-line bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-ink transition-all duration-200 hover:border-accent/40 hover:bg-accent/10 md:inline-flex">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Resume
+          </a>
+
+          <!-- Mobile toggle -->
+          <button id="menuToggle" type="button"
+                  class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white/[0.03] text-ink transition-colors hover:bg-white/[0.07] md:hidden"
+                  aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation menu">
+            <svg id="iconMenu" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <svg id="iconClose" width="18" height="18" viewBox="0 0 24 24" fill="none" class="hidden" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden border-b border-line bg-bg/95 backdrop-blur-xl md:hidden">
+      <nav class="mx-auto flex max-w-shell flex-col gap-0.5 px-4 py-4" aria-label="Mobile">
+        <a href="#home"      data-nav class="nav-link">Home</a>
+        <a href="#about"     data-nav class="nav-link">About</a>
+        <a href="#expertise" data-nav class="nav-link">Expertise</a>
+        <a href="#ai"        data-nav class="nav-link">AI Engineering</a>
+        <a href="#projects"  data-nav class="nav-link">Projects</a>
+        <a href="#approach"  data-nav class="nav-link">Approach</a>
+        <a href="#contact"   data-nav class="nav-link">Contact</a>
+        <a href="assets/documents/resume.pdf" download
+           class="mt-3 inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-ink">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Download Resume
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         SECTION 02 — HERO
+    ============================================================= -->
+    <section id="home" class="relative overflow-hidden pb-20 pt-32 sm:pb-28 sm:pt-40">
+      <!-- Backdrop -->
+      <div class="pointer-events-none absolute inset-0 grid-bg grid-fade" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -top-48 left-1/2 h-[540px] w-[860px] -translate-x-1/2 rounded-full bg-accent/10 blur-[130px]" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-shell px-6">
+        <div class="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+
+          <!-- Text column -->
+          <div>
+            <!-- Availability -->
+            <div class="reveal inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.03] px-3.5 py-1.5">
+              <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70"></span>
+                <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Available for new opportunities</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="reveal mt-7 text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.35rem]"
+                style="--d:80ms">
+              Building Intelligent Systems
+              <span class="mt-1 block bg-gradient-to-r from-accent-soft via-accent to-cyan bg-clip-text text-transparent">
+                &amp; Scalable Software.
+              </span>
+            </h1>
+
+            <!-- Intro -->
+            <p class="reveal mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-[1.0625rem]"
+               style="--d:160ms">
+              I'm a software developer working where language models meet production engineering —
+              designing retrieval pipelines, wiring APIs, and building backend systems that stay
+              predictable when real users show up.
+            </p>
+
+            <!-- CTAs -->
+            <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style="--d:240ms">
+              <a href="#projects"
+                 class="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-medium text-[#0A0C10] transition-all duration-200 hover:bg-accent-soft hover:shadow-[0_0_28px_-6px_rgba(139,147,255,0.55)]">
+                View Projects
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="#contact"
+                 class="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white/[0.03] px-6 py-3 text-sm font-medium text-ink transition-all duration-200 hover:border-white/20 hover:bg-white/[0.07]">
+                Let's Connect
+              </a>
+            </div>
+
+            <!-- Socials -->
+            <div class="reveal mt-10 flex items-center gap-2.5" style="--d:320ms">
+              <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer"
+                 aria-label="GitHub profile"
+                 class="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-muted transition-all duration-200 hover:border-white/20 hover:text-ink">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+              </a>
+              <a href="https://linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer"
+                 aria-label="LinkedIn profile"
+                 class="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-muted transition-all duration-200 hover:border-white/20 hover:text-ink">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+                </svg>
+              </a>
+              <a href="mailto:your.email@example.com"
+                 aria-label="Send an email"
+                 class="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-muted transition-all duration-200 hover:border-white/20 hover:text-ink">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="m4 7.5 7.1 5.1a1.6 1.6 0 0 0 1.8 0L20 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Visual column -->
+          <div class="reveal relative" style="--d:220ms">
+            <div class="relative rounded-3xl border border-line bg-surface/70 p-3.5 shadow-2xl shadow-black/50 backdrop-blur-sm">
+
+              <!-- Window chrome -->
+              <div class="flex items-center gap-2 px-2 pb-3">
+                <span class="h-2 w-2 rounded-full bg-white/10" aria-hidden="true"></span>
+                <span class="h-2 w-2 rounded-full bg-white/10" aria-hidden="true"></span>
+                <span class="h-2 w-2 rounded-full bg-white/10" aria-hidden="true"></span>
+                <span class="ml-2 font-mono text-[11px] tracking-tight text-faint">retrieval-pipeline</span>
+              </div>
+
+              <!-- Node graph -->
+              <div class="overflow-hidden rounded-2xl border border-white/[0.05] bg-[#0B0E13]">
+                <svg viewBox="0 0 480 380" class="h-auto w-full" fill="none" role="img"
+                     aria-label="Abstract diagram of a retrieval-augmented generation pipeline: query nodes connected to an embedding layer, a vector store and a language model.">
+                  <defs>
+                    <linearGradient id="edgeGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#8B93FF" stop-opacity="0.42"/>
+                      <stop offset="100%" stop-color="#5ED3DC" stop-opacity="0.12"/>
+                    </linearGradient>
+                    <radialGradient id="nodeGlow">
+                      <stop offset="0%" stop-color="#8B93FF" stop-opacity="0.55"/>
+                      <stop offset="100%" stop-color="#8B93FF" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Edges -->
+                  <g stroke="url(#edgeGrad)" stroke-width="1">
+                    <path d="M70 70 L215 45"/>
+                    <path d="M70 70 L120 180"/>
+                    <path d="M215 45 L370 95"/>
+                    <path d="M215 45 L285 175"/>
+                    <path d="M120 180 L285 175"/>
+                    <path d="M370 95 L285 175"/>
+                    <path d="M120 180 L75 300"/>
+                    <path d="M285 175 L225 315"/>
+                    <path d="M75 300 L225 315"/>
+                    <path d="M225 315 L370 330"/>
+                    <path d="M285 175 L425 235"/>
+                    <path d="M425 235 L370 330"/>
+                    <path d="M370 95 L425 235"/>
+                  </g>
+
+                  <!-- Animated flow lines -->
+                  <g stroke="#8B93FF" stroke-opacity="0.5" stroke-width="1" class="flow">
+                    <path d="M70 70 L215 45"/>
+                    <path d="M215 45 L285 175"/>
+                    <path d="M285 175 L225 315"/>
+                    <path d="M225 315 L370 330"/>
+                  </g>
+
+                  <!-- Glow halos on highlighted nodes -->
+                  <circle cx="215" cy="45"  r="26" fill="url(#nodeGlow)" class="pulse-node"/>
+                  <circle cx="285" cy="175" r="30" fill="url(#nodeGlow)" class="pulse-node" style="animation-delay:-1.3s"/>
+                  <circle cx="225" cy="315" r="26" fill="url(#nodeGlow)" class="pulse-node" style="animation-delay:-2.6s"/>
+
+                  <!-- Nodes -->
+                  <g fill="#0E1117" stroke="#8B93FF" stroke-opacity="0.5" stroke-width="1.2">
+                    <circle cx="70"  cy="70"  r="4.5"/>
+                    <circle cx="370" cy="95"  r="4.5"/>
+                    <circle cx="120" cy="180" r="4.5"/>
+                    <circle cx="75"  cy="300" r="4.5"/>
+                    <circle cx="425" cy="235" r="4.5"/>
+                    <circle cx="370" cy="330" r="4.5"/>
+                  </g>
+                  <g fill="#8B93FF">
+                    <circle cx="215" cy="45"  r="5.5"/>
+                    <circle cx="285" cy="175" r="6.5"/>
+                    <circle cx="225" cy="315" r="5.5"/>
+                  </g>
+
+                  <!-- Micro labels -->
+                  <g font-family="JetBrains Mono, monospace" font-size="9" fill="#5A6273">
+                    <text x="300" y="168">vector</text>
+                    <text x="238" y="308">generate</text>
+                    <text x="86"  y="64">query</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Floating code chip -->
+            <div class="absolute -bottom-8 left-2 hidden w-[272px] rounded-xl border border-line bg-[#0B0E13]/95 p-4 shadow-2xl shadow-black/60 backdrop-blur sm:block">
+              <pre class="font-mono text-[11px] leading-[1.75] text-muted"><code><span class="text-accent-soft">const</span> context = <span class="text-cyan">await</span> retrieve(query);
+<span class="text-accent-soft">const</span> answer  = <span class="text-cyan">await</span> llm.generate({
+  context, stream: <span class="text-accent-soft">true</span>
+});</code></pre>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 03 — ABOUT
+    ============================================================= -->
+    <section id="about" class="relative py-24 sm:py-28 lg:py-32">
+      <div class="mx-auto max-w-shell px-6">
+
+        <div class="reveal max-w-2xl">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">01 — About</p>
+          <h2 class="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Engineering with intent, not just output.
+          </h2>
+        </div>
+
+        <div class="mt-14 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+
+          <!-- Narrative -->
+          <div class="space-y-5 text-[0.9375rem] leading-[1.8] text-muted">
+            <p class="reveal">
+              I'm a software developer focused on building AI-powered applications that stay useful
+              beyond the demo. Most of my work sits where language models meet conventional backend
+              engineering — designing the retrieval layer, shaping prompts, wiring the API surface,
+              and making sure the whole system behaves predictably once real users arrive.
+            </p>
+            <p class="reveal" style="--d:80ms">
+              My interest in AI engineering started with a fairly simple question: how do you make a
+              model reliable enough to depend on? That question led me into retrieval-augmented
+              architecture, embeddings and semantic search, evaluation, and the less glamorous
+              parts — caching, retries, observability, and clean data models.
+            </p>
+            <p class="reveal" style="--d:160ms">
+              On the software side, I care about structure. I like codebases a new developer can
+              navigate in an afternoon, APIs that are honest about their contracts, and architectures
+              that scale by design rather than by accident.
+            </p>
+            <p class="reveal" style="--d:240ms">
+              Outside of shipping features, I spend time reading about model context protocols, local
+              inference, and agent tooling — the parts of the field that are still being figured out.
+            </p>
+
+            <!-- Philosophy pull-quote -->
+            <blockquote class="reveal mt-10 border-l-2 border-accent/50 pl-5" style="--d:300ms">
+              <p class="text-base italic leading-relaxed text-ink/90">
+                “Build for the failure case first. The happy path is easy — a system is defined by
+                what happens when the model is wrong, slow, or unavailable.”
+              </p>
+            </blockquote>
+          </div>
+
+          <!-- At a glance -->
+          <aside class="reveal" style="--d:120ms">
+            <div class="rounded-2xl border border-line bg-surface p-6 sm:p-7">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">At a glance</h3>
+
+              <dl class="mt-6 space-y-5">
+                <div>
+                  <dt class="text-xs font-medium text-ink">Focus</dt>
+                  <dd class="mt-1.5 text-sm leading-relaxed text-muted">
+                    LLM applications, RAG pipelines, agentic workflows
+                  </dd>
+                </div>
+                <div class="border-t border-white/[0.06] pt-5">
+                  <dt class="text-xs font-medium text-ink">Backend</dt>
+                  <dd class="mt-1.5 text-sm leading-relaxed text-muted">
+                    Node.js · Express · PostgreSQL · Prisma
+                  </dd>
+                </div>
+                <div class="border-t border-white/[0.06] pt-5">
+                  <dt class="text-xs font-medium text-ink">Currently exploring</dt>
+                  <dd class="mt-1.5 text-sm leading-relaxed text-muted">
+                    Model Context Protocol, local inference, multimodal integration
+                  </dd>
+                </div>
+                <div class="border-t border-white/[0.06] pt-5">
+                  <dt class="text-xs font-medium text-ink">Working style</dt>
+                  <dd class="mt-1.5 text-sm leading-relaxed text-muted">
+                    Small iterations, clear interfaces, measurable outcomes
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 04 — TECHNICAL EXPERTISE
+    ============================================================= -->
+    <section id="expertise" class="relative py-24 sm:py-28 lg:py-32">
+      <div class="mx-auto max-w-shell px-6">
+
+        <div class="reveal max-w-2xl">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">02 — Technical Expertise</p>
+          <h2 class="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            A stack built around intelligent systems.
+          </h2>
+          <p class="mt-5 text-[0.9375rem] leading-relaxed text-muted">
+            Four areas I work in day to day — from model integration down to the database and
+            infrastructure that keep it running.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-5 md:grid-cols-2">
+
+          <!-- AI & ML -->
+          <article class="reveal group rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:border-white/[0.16] hover:bg-surface2 sm:p-7">
+            <div class="flex items-center gap-3.5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-accent transition-colors duration-300 group-hover:border-accent/30">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3v3m0 12v3M4.2 7.5l2.6 1.5m10.4 6 2.6 1.5M4.2 16.5l2.6-1.5m10.4-6 2.6-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </span>
+              <h3 class="text-base font-semibold tracking-tight text-ink">AI &amp; Machine Learning</h3>
+            </div>
+
+            <ul class="mt-6 flex flex-wrap gap-2">
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Large Language Models (LLMs)</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Generative AI</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">RAG Architecture</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">AI Agents</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Prompt Engineering</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Model Integration</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Embeddings &amp; Semantic Search</li>
+            </ul>
+          </article>
+
+          <!-- Backend -->
+          <article class="reveal group rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:border-white/[0.16] hover:bg-surface2 sm:p-7" style="--d:80ms">
+            <div class="flex items-center gap-3.5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-accent transition-colors duration-300 group-hover:border-accent/30">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="6" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="3" y="14" width="18" height="6" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M7 7h.01M7 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3 class="text-base font-semibold tracking-tight text-ink">Backend Engineering</h3>
+            </div>
+
+            <ul class="mt-6 flex flex-wrap gap-2">
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Node.js</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Express.js</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">REST API Development</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Authentication &amp; Authorization</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">API Architecture</li>
+            </ul>
+          </article>
+
+          <!-- Frontend -->
+          <article class="reveal group rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:border-white/[0.16] hover:bg-surface2 sm:p-7" style="--d:160ms">
+            <div class="flex items-center gap-3.5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-accent transition-colors duration-300 group-hover:border-accent/30">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M8 13h8M8 16.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3 class="text-base font-semibold tracking-tight text-ink">Frontend Development</h3>
+            </div>
+
+            <ul class="mt-6 flex flex-wrap gap-2">
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">HTML5</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">CSS3</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Tailwind CSS</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">JavaScript</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">React.js</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Next.js</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">TypeScript</li>
+            </ul>
+          </article>
+
+          <!-- Database & Infra -->
+          <article class="reveal group rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:border-white/[0.16] hover:bg-surface2 sm:p-7" style="--d:240ms">
+            <div class="flex items-center gap-3.5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-accent transition-colors duration-300 group-hover:border-accent/30">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </span>
+              <h3 class="text-base font-semibold tracking-tight text-ink">Database &amp; Infrastructure</h3>
+            </div>
+
+            <ul class="mt-6 flex flex-wrap gap-2">
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">MongoDB</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">PostgreSQL</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Prisma</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">pgvector</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Docker</li>
+              <li class="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted">Git &amp; GitHub</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 05 — AI ENGINEERING & EXPLORATION
+    ============================================================= -->
+    <section id="ai" class="relative py-24 sm:py-28 lg:py-32">
+      <div class="mx-auto max-w-shell px-6">
+        <div class="relative overflow-hidden rounded-3xl border border-line bg-surface/60 px-6 py-14 sm:px-10 sm:py-16">
+
+          <!-- Decorative -->
+          <div class="pointer-events-none absolute inset-0 grid-bg grid-fade opacity-70" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -top-24 right-0 h-64 w-64 rounded-full bg-cyan/10 blur-[90px]" aria-hidden="true"></div>
+
+          <div class="relative">
+
+            <div class="reveal max-w-2xl">
+              <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">03 — AI Engineering &amp; Exploration</p>
+              <h2 class="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+                From model capability to working system.
+              </h2>
+              <p class="mt-5 text-[0.9375rem] leading-relaxed text-muted">
+                The areas I actively build with — focused on practical engineering applications
+                rather than theory alone.
+              </p>
+            </div>
+
+            <!-- Pipeline strip -->
+            <div class="reveal mt-10 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-black/30 p-3" style="--d:100ms">
+              <span class="px-2 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">pipeline</span>
+              <span class="rounded-lg border border-line bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-muted">Prompt</span>
+              <span class="text-faint" aria-hidden="true">→</span>
+              <span class="rounded-lg border border-line bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-muted">Embed</span>
+              <span class="text-faint" aria-hidden="true">→</span>
+              <span class="rounded-lg border border-line bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-muted">Retrieve</span>
+              <span class="text-faint" aria-hidden="true">→</span>
+              <span class="rounded-lg border border-line bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-muted">Generate</span>
+              <span class="text-faint" aria-hidden="true">→</span>
+              <span class="rounded-lg border border-accent/25 bg-accent/10 px-3 py-1.5 font-mono text-[11px] text-accent-soft">Evaluate</span>
+            </div>
+
+            <!-- Cards -->
+            <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+
+              <article class="reveal group rounded-2xl border border-line bg-bg/50 p-6 transition-all duration-300 hover:border-accent/25 hover:bg-bg/80" style="--d:60ms">
+                <span class="font-mono text-[11px] text-faint">01</span>
+                <h3 class="mt-3 text-[0.9375rem] font-semibold tracking-tight text-ink">LLM-Powered Applications</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                  Wiring models into real product surfaces — streaming responses, structured output,
+                  tool calls, and graceful degradation when the provider is slow.
+                </p>
+              </article>
+
+              <article class="reveal group rounded-2xl border border-line bg-bg/50 p-6 transition-all duration-300 hover:border-accent/25 hover:bg-bg/80" style="--d:120ms">
+                <span class="font-mono text-[11px] text-faint">02</span>
+                <h3 class="mt-3 text-[0.9375rem] font-semibold tracking-tight text-ink">RAG Pipelines</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                  Chunking strategy, hybrid retrieval, reranking, and citation-backed answers —
+                  designed so the retrieved context is actually worth sending.
+                </p>
+              </article>
+
+              <article class="reveal group rounded-2xl border border-line bg-bg/50 p-6 transition-all duration-300 hover:border-accent/25 hover:bg-bg/80" style="--d:180ms">
+                <span class="font-mono text-[11px] text-faint">03</span>
+                <h3 class="mt-3 text-[0.9375rem] font-semibold tracking-tight text-ink">Vector Search &amp; Embeddings</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                  pgvector-backed stores, similarity tuning, and metadata filtering that keeps
+                  retrieval fast as the corpus grows.
+                </p>
+              </article>
+
+              <article class="reveal group rounded-2xl border border-line bg-bg/50 p-6 transition-all duration-300 hover:border-accent/25 hover:bg-bg/80" style="--d:240ms">
+                <span class="font-mono text-[11px] text-faint">04</span>
+                <h3 class="mt-3 text-[0.9375rem] font-semibold tracking-tight text-ink">Local AI Inference</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                  Running smaller models on-device or on your own hardware for privacy-sensitive
+                  workloads and predictable cost.
+                </p>
+              </article>
+
+              <article class="reveal group rounded-2xl border border-line bg-bg/50 p-6 transition-all duration-300 hover:border-accent/25 hover:bg-bg/80" style="--d:300ms">
+                <span class="font-mono text-[11px] text-faint">05</span>
+                <h3 class="mt-3 text-[0.9375rem] font-semibold tracking-tight text-ink">AI Agents &amp; Automation</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                  Tool-using workflows with explicit boundaries, retries, and human checkpoints
+                  instead of unbounded autonomy.
+                </p>
+              </article>
+
+              <article class="reveal group rounded-2xl border border-line bg-bg/50 p-6 transition-all duration-300 hover:border-accent/25 hover:bg-bg/80" style="--d:360ms">
+                <span class="font-mono text-[11px] text-faint">06</span>
+                <h3 class="mt-3 text-[0.9375rem] font-semibold tracking-tight text-ink">Model Context Protocol</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                  Standardised tool and resource exposure, so applications can plug into models
+                  without bespoke glue code.
+                </p>
+              </article>
+
+            </div>
+
+            <!-- Wide card: Multimodal -->
+            <article class="reveal mt-4 flex flex-col gap-4 rounded-2xl border border-line bg-bg/50 p-6 transition-all duration-300 hover:border-accent/25 hover:bg-bg/80 sm:flex-row sm:items-center sm:gap-8" style="--d:420ms">
+              <span class="font-mono text-[11px] text-faint sm:pt-1">07</span>
+              <div class="sm:flex-1">
+                <h3 class="text-[0.9375rem] font-semibold tracking-tight text-ink">Multimodal AI Integration</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                  Text, image, and audio inputs handled through a single, consistent interface —
+                  with the same validation, logging, and failure handling as any other request.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 06 — FEATURED PROJECTS
+
+         NOTE: Project descriptions, problem statements, tech stacks,
+         highlights and links are intentionally left as placeholders.
+         Replace each bracketed block with verified project details.
+    ============================================================= -->
+    <section id="projects" class="relative py-24 sm:py-28 lg:py-32">
+      <div class="mx-auto max-w-shell px-6">
+
+        <div class="reveal max-w-2xl">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">04 — Featured Projects</p>
+          <h2 class="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Selected work.
+          </h2>
+          <p class="mt-5 text-[0.9375rem] leading-relaxed text-muted">
+            A few projects I've built. Details, links and screenshots are marked as placeholders
+            until they're verified.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+          <!-- ===== Project 1: Lumynar UI ===== -->
+          <article class="reveal group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:border-white/[0.16] hover:shadow-2xl hover:shadow-black/40">
+            <!-- Thumbnail (placeholder) -->
+            <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-[#0B0E13]">
+              <div class="absolute inset-0 grid-bg grid-bg-sm opacity-60" aria-hidden="true"></div>
+              <div class="absolute -right-10 -top-14 h-44 w-44 rounded-full bg-accent/20 blur-3xl" aria-hidden="true"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="font-mono text-3xl tracking-tight text-white/10">LU</span>
+              </div>
+              <span class="absolute left-4 top-4 rounded-md border border-line bg-black/50 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                thumbnail placeholder
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-semibold tracking-tight text-ink">Lumynar UI</h3>
+                <span class="mt-1 shrink-0 rounded-md border border-dashed border-white/12 px-2 py-0.5 font-mono text-[10px] text-faint">placeholder</span>
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                <span class="text-faint">[ Description ]</span> Replace with a one or two sentence summary.
+              </p>
+
+              <dl class="mt-5 space-y-4 border-t border-white/[0.06] pt-5 text-sm">
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Problem</dt>
+                  <dd class="mt-1.5 text-muted"><span class="text-faint">[ Add the problem it solves ]</span></dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Stack</dt>
+                  <dd class="mt-2 flex flex-wrap gap-1.5">
+                    <span class="rounded-lg border border-dashed border-white/12 px-2.5 py-1 font-mono text-[11px] text-faint">add tech</span>
+                    <span class="rounded-lg border border-dashed border-white/12 px-2.5 py-1 font-mono text-[11px] text-faint">add tech</span>
+                    <span class="rounded-lg border border-dashed border-white/12 px-2.5 py-1 font-mono text-[11px] text-faint">add tech</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Highlights</dt>
+                  <dd class="mt-1.5 text-muted"><span class="text-faint">[ Add key technical highlights ]</span></dd>
+                </div>
+              </dl>
+
+              <!-- Link placeholders: replace <span> with <a href="…" target="_blank" rel="noopener noreferrer"> -->
+              <div class="mt-6 flex items-center gap-2 border-t border-white/[0.06] pt-5">
+                <span aria-disabled="true" title="Add live demo link — replace this span with an anchor"
+                      class="inline-flex cursor-not-allowed items-center rounded-lg border border-line px-3 py-1.5 font-mono text-[11px] text-faint opacity-70">
+                  Live demo
+                </span>
+                <span aria-disabled="true" title="Add repository link — replace this span with an anchor"
+                      class="inline-flex cursor-not-allowed items-center rounded-lg border border-line px-3 py-1.5 font-mono text-[11px] text-faint opacity-70">
+                  GitHub
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===== Project 2: Huurscanner ===== -->
+          <article class="reveal group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:border-white/[0.16] hover:shadow-2xl hover:shadow-black/40" style="--d:100ms">
+            <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-[#0B0E13]">
+              <div class="absolute inset-0 grid-bg grid-bg-sm opacity-60" aria-hidden="true"></div>
+              <div class="absolute -left-10 -top-14 h-44 w-44 rounded-full bg-cyan/20 blur-3xl" aria-hidden="true"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="font-mono text-3xl tracking-tight text-white/10">HS</span>
+              </div>
+              <span class="absolute left-4 top-4 rounded-md border border-line bg-black/50 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                thumbnail placeholder
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-semibold tracking-tight text-ink">Huurscanner</h3>
+                <span class="mt-1 shrink-0 rounded-md border border-dashed border-white/12 px-2 py-0.5 font-mono text-[10px] text-faint">placeholder</span>
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                <span class="text-faint">[ Description ]</span> Replace with a one or two sentence summary.
+              </p>
+
+              <dl class="mt-5 space-y-4 border-t border-white/[0.06] pt-5 text-sm">
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Problem</dt>
+                  <dd class="mt-1.5 text-muted"><span class="text-faint">[ Add the problem it solves ]</span></dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Stack</dt>
+                  <dd class="mt-2 flex flex-wrap gap-1.5">
+                    <span class="rounded-lg border border-dashed border-white/12 px-2.5 py-1 font-mono text-[11px] text-faint">add tech</span>
+                    <span class="rounded-lg border border-dashed border-white/12 px-2.5 py-1 font-mono text-[11px] text-faint">add tech</span>
+                    <span class="rounded-lg border border-dashed border-white/12 px-2.5 py-1 font-mono text-[11px] text-faint">add tech</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Highlights</dt>
+                  <dd class="mt-1.5 text-muted"><span class="text-faint">[ Add key technical highlights ]</span></dd>
+                </div>
+              </dl>
+
+              <div class="mt-6 flex items-center gap-2 border-t border-white/[0.06] pt-5">
+                <span aria-disabled="true" title="Add live demo link — replace this span with an anchor"
+                      class="inline-flex cursor-not-allowed items-center rounded-lg border border-line px-3 py-1.5 font-mono text-[11px] text-faint opacity-70">
+                  Live demo
+                </span>
+                <span aria-disabled="true" title="Add repository link — replace this span with an anchor"
+                      class="inline-flex cursor-not-allowed items-center rounded-lg border border-line px-3 py-1.5 font-mono text-[11px] text-faint opacity-70">
+                  GitHub
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===== Project 3: Offarat ===== -->
+          <article class="reveal group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:border-white/[0.16] hover:shadow-2xl hover:shadow-black/40" style="--d:200ms">
+            <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-[#0B0E13]">
+              <div class="absolute inset-0 grid-bg grid-bg-sm opacity-60" aria-hidden="true"></div>
+              <div class="absolute -right-10 -bottom-14 h-44 w-44 rounded-full bg-accent-deep/30 blur-3xl" aria-hidden="true"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="font-mono text-3xl tracking-tight text-white/10">OF</span>
+              </div>
+              <span class="absolute left-4 top-4 rounded-md border border-line bg-black/50 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                thumbnail placeholder
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-semibold tracking-tight text-ink">Offarat</h3>
+                <span class="mt-1 shrink-0 rounded-md border border-dashed border-white/12 px-2 py-0.5 font-mono text-[10px] text-faint">placeholder</span>
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                <span class="text-faint">[ Description ]</span> Replace with a one or two sentence summary.
+              </p>
+
+              <dl class="mt-5 space-y-4 border-t border-white/[0.06] pt-5 text-sm">
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Problem</dt>
+                  <dd class="mt-1.5 text-muted"><span class="text-faint">[ Add the problem it solves ]</span></dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Stack</dt>
+                  <dd class="mt-2 flex flex-wrap gap-1.5">
+                    <span class="rounded-lg border border-dashed border-white/12 px-2.5 py-1 font-mono text-[11px] text-faint">add tech</span>
+                    <span class="rounded-lg border border-dashed border-white/12 px-2.5 py-1 font-mono text-[11px] text-faint">add tech</span>
+                    <span class="rounded-lg border border-dashed border-white/12 px-2.5 py-1 font-mono text-[11px] text-faint">add tech</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Highlights</dt>
+                  <dd class="mt-1.5 text-muted"><span class="text-faint">[ Add key technical highlights ]</span></dd>
+                </div>
+              </dl>
+
+              <div class="mt-6 flex items-center gap-2 border-t border-white/[0.06] pt-5">
+                <span aria-disabled="true" title="Add live demo link — replace this span with an anchor"
+                      class="inline-flex cursor-not-allowed items-center rounded-lg border border-line px-3 py-1.5 font-mono text-[11px] text-faint opacity-70">
+                  Live demo
+                </span>
+                <span aria-disabled="true" title="Add repository link — replace this span with an anchor"
+                      class="inline-flex cursor-not-allowed items-center rounded-lg border border-line px-3 py-1.5 font-mono text-[11px] text-faint opacity-70">
+                  GitHub
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 07 — ENGINEERING APPROACH
+    ============================================================= -->
+    <section id="approach" class="relative py-24 sm:py-28 lg:py-32">
+      <div class="mx-auto max-w-shell px-6">
+        <div class="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+
+          <!-- Sticky heading -->
+          <div class="reveal lg:sticky lg:top-28 lg:self-start">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">05 — Engineering Approach</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Principles I build by.
+            </h2>
+            <p class="mt-5 text-[0.9375rem] leading-relaxed text-muted">
+              The habits that shape how I structure code, design interfaces, and keep systems
+              running once they're in production.
+            </p>
+          </div>
+
+          <!-- Principles -->
+          <ol class="border-t border-white/[0.06]">
+
+            <li class="reveal group flex gap-6 border-b border-white/[0.06] py-7">
+              <span class="mt-1 font-mono text-[11px] text-accent">01</span>
+              <div>
+                <h3 class="text-base font-semibold tracking-tight text-ink">Scalable software architecture</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">
+                  Systems designed around clear boundaries and independent components, so growth is a
+                  matter of adding capacity rather than rewriting foundations.
+                </p>
+              </div>
+            </li>
+
+            <li class="reveal group flex gap-6 border-b border-white/[0.06] py-7" style="--d:60ms">
+              <span class="mt-1 font-mono text-[11px] text-accent">02</span>
+              <div>
+                <h3 class="text-base font-semibold tracking-tight text-ink">Clean code &amp; maintainability</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">
+                  Readable over clever. Consistent naming, small modules, and documentation that
+                  explains the <em>why</em> rather than restating the code.
+                </p>
+              </div>
+            </li>
+
+            <li class="reveal group flex gap-6 border-b border-white/[0.06] py-7" style="--d:120ms">
+              <span class="mt-1 font-mono text-[11px] text-accent">03</span>
+              <div>
+                <h3 class="text-base font-semibold tracking-tight text-ink">SOLID principles &amp; design patterns</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">
+                  Abstractions that make change cheap — applied pragmatically, not as a checklist.
+                </p>
+              </div>
+            </li>
+
+            <li class="reveal group flex gap-6 border-b border-white/[0.06] py-7" style="--d:180ms">
+              <span class="mt-1 font-mono text-[11px] text-accent">04</span>
+              <div>
+                <h3 class="text-base font-semibold tracking-tight text-ink">API design</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">
+                  Predictable, versioned, and documented. Responses are consistent, errors are
+                  informative, and consumers aren't surprised by behaviour.
+                </p>
+              </div>
+            </li>
+
+            <li class="reveal group flex gap-6 border-b border-white/[0.06] py-7" style="--d:240ms">
+              <span class="mt-1 font-mono text-[11px] text-accent">05</span>
+              <div>
+                <h3 class="text-base font-semibold tracking-tight text-ink">Database optimisation &amp; performance</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">
+                  Sensible indexing, query profiling, and caching where it measurably helps —
+                  including vector indexes for retrieval workloads.
+                </p>
+              </div>
+            </li>
+
+            <li class="reveal group flex gap-6 border-b border-white/[0.06] py-7" style="--d:300ms">
+              <span class="mt-1 font-mono text-[11px] text-accent">06</span>
+              <div>
+                <h3 class="text-base font-semibold tracking-tight text-ink">Security &amp; reliability</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">
+                  Input validation, least-privilege access, rate limiting, and observability — so
+                  failures are contained, visible, and recoverable.
+                </p>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 08 — CONTACT
+    ============================================================= -->
+    <section id="contact" class="relative py-24 sm:py-28 lg:py-32">
+      <div class="mx-auto max-w-shell px-6">
+        <div class="relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-16 text-center sm:px-12 sm:py-20">
+
+          <div class="pointer-events-none absolute inset-0 grid-bg grid-fade opacity-60" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-[620px] -translate-x-1/2 rounded-full bg-accent/15 blur-[110px]" aria-hidden="true"></div>
+
+          <div class="relative">
+            <p class="reveal font-mono text-[11px] uppercase tracking-[0.22em] text-accent">06 — Contact</p>
+
+            <h2 class="reveal mt-5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]"
+                style="--d:80ms">
+              Let's build something reliable.
+            </h2>
+
+            <p class="reveal mx-auto mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-muted" style="--d:160ms">
+              Open to conversations about AI engineering roles, LLM product work, or backend
+              architecture challenges. Email is the fastest way to reach me.
+            </p>
+
+            <div class="reveal mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row" style="--d:240ms">
+              <a href="mailto:your.email@example.com"
+                 class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-medium text-[#0A0C10] transition-all duration-200 hover:bg-accent-soft hover:shadow-[0_0_28px_-6px_rgba(139,147,255,0.55)] sm:w-auto">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="m4 7.5 7.1 5.1a1.6 1.6 0 0 0 1.8 0L20 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                Email me
+              </a>
+              <a href="assets/documents/resume.pdf" download
+                 class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-white/[0.03] px-6 py-3 text-sm font-medium text-ink transition-all duration-200 hover:border-white/20 hover:bg-white/[0.07] sm:w-auto">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Download Resume
+              </a>
+            </div>
+
+            <div class="reveal mt-10 flex items-center justify-center gap-2.5" style="--d:320ms">
+              <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer"
+                 aria-label="GitHub profile"
+                 class="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-muted transition-all duration-200 hover:border-white/20 hover:text-ink">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+              </a>
+              <a href="https://linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer"
+                 aria-label="LinkedIn profile"
+                 class="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-muted transition-all duration-200 hover:border-white/20 hover:text-ink">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+                </svg>
+              </a>
+              <a href="mailto:your.email@example.com"
+                 aria-label="Send an email"
+                 class="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-muted transition-all duration-200 hover:border-white/20 hover:text-ink">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="m4 7.5 7.1 5.1a1.6 1.6 0 0 0 1.8 0L20 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================= -->
+  <footer class="border-t border-line">
+    <div class="mx-auto flex max-w-shell flex-col items-center justify-between gap-3 px-6 py-8 sm:flex-row">
+      <p class="font-mono text-[11px] text-faint">
+        © <span id="year">2025</span> Alex Rivera. All rights reserved.
+      </p>
+      <p class="font-mono text-[11px] text-faint">
+        Built with HTML, Tailwind CSS &amp; vanilla JavaScript.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================= -->
+  <script src="js/main.js" defer></script>
+  <script>
+    /* Inline fallback so the page works even if js/main.js is missing. */
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.__portfolioInit) return;
+      window.__portfolioInit = true;
+
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- Current year ---------- */
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      /* ---------- Mobile menu ---------- */
+      var toggle = document.getElementById('menuToggle');
+      var menu = document.getElementById('mobileMenu');
+      var iconMenu = document.getElementById('iconMenu');
+      var iconClose = document.getElementById('iconClose');
+
+      function closeMenu() {
+        if (!menu) return;
+        menu.classList.add('hidden');
+        toggle.setAttribute('aria-expanded', 'false');
+        iconMenu.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+      function openMenu() {
+        if (!menu) return;
+        menu.classList.remove('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+        iconMenu.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      }
+
+      if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+          menu.classList.contains('hidden') ? openMenu() : closeMenu();
+        });
+        menu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', closeMenu);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeMenu();
+        });
+      }
+
+      /* ---------- Active nav link ---------- */
+      var sections = document.querySelectorAll('main section[id]');
+      var navLinks = document.querySelectorAll('[data-nav]');
+
+      function setActive(id) {
+        navLinks.forEach(function (link) {
+          var isActive = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      if ('IntersectionObserver' in window && sections.length) {
+        var navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+        sections.forEach(function (section) { navObserver.observe(section); });
+      }
+
+      /* ---------- Scroll reveal ---------- */
+      var revealEls = document.querySelectorAll('.reveal');
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      } else {
+        var revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+      }
+
+      /* ---------- Nav border on scroll ---------- */
+      var navBorder = document.getElementById('navBorder');
+      var header = document.getElementById('siteHeader');
+
+      function onScroll() {
+        var scrolled = window.scrollY > 8;
+        if (navBorder) navBorder.classList.toggle('border-line', scrolled);
+        if (header) header.classList.toggle('bg-bg/80', scrolled);
+        if (header) header.classList.toggle('backdrop-blur-xl', scrolled);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    });
+  </script>
+</body>
 </html>
