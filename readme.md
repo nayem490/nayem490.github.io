@@ -1,41 +1,45 @@
-# Nayem Islam
+# Developer portfolio
 
-Backend Developer
+Static site: HTML5, Tailwind CSS v4 and vanilla JavaScript. No runtime dependencies.
 
-![Nayem Islam](https://avatars.githubusercontent.com/u/94972992?s=400&u=1c5d1ac5bd7bb0ee288146dce9fdbcb83c30d5d6&v=4)
+## Run it
+Open `index.html`. The compiled stylesheet is included.
 
-Demo profile for the Lab Unity server. Contact details below match the developer block on `GET /`.
+To change styles (Node 20+):
 
-## About
+    npm install
+    npm run dev     # rebuild while editing
+    npm run build   # minified build before deploying
 
-I build and maintain the Lab Unity backend: a TypeScript and Express API for the laboratory network, marketplace, and community platform.
+Run a build after adding any new Tailwind class to `index.html`.
 
-## Contact
-
-| | |
+## Fill in your details
+| What | Where |
 |---|---|
-| Email | [inaeem777@gmail.com](mailto:inaeem777@gmail.com) |
-| GitHub | [github.com/Nayem707](https://github.com/Nayem707) |
-| Portfolio | [Nayem707.github.io](https://Nayem707.github.io) |
-| Location | Netrakona, Mymensingh, Bangladesh |
+| Name | Replace every `Your Name` in `index.html` (title, meta, nav, hero, footer) |
+| Email, GitHub, LinkedIn, resume, project links | `LINKS` at the top of `js/main.js` |
+| Resume file | `assets/documents/resume.pdf`, then set `LINKS.resume` |
+| Project text | Search `placeholder-text` in `index.html`; remove that span's class once filled |
+| Project screenshots | Replace `assets/images/<project>.svg` (16:10) and update the `alt` text |
+| Social preview | `assets/images/og-image.png` still says "Your Name"; replace it and use an absolute URL in `og:image` |
 
-## Skills
+Empty links show as dashed, non-clickable controls, so nothing points nowhere.
+Check the About text and the availability badge: they are drafts written in your voice.
 
-- TypeScript and Node.js
-- Express.js REST APIs
-- PostgreSQL and Prisma
-- JWT authentication
-- File uploads, email, and Stripe billing flows
+## Structure
+    index.html          Page markup, one block per section, inline SVG icon sprite
+    css/input.css       Design tokens (@theme) and reusable components
+    css/output.css      Compiled; do not edit
+    js/main.js          Links, mobile menu, active nav, hero trace, scroll reveal
+    assets/             Fonts, images, icons, documents
 
-## Current project
+## Design system
+- Colours: paper `#f4f6f9`, ink `#0c1426`, primary `#2747d9`, signal `#6fe3c4` (dark surfaces)
+- Type: Bricolage Grotesque (headings), Instrument Sans (body), JetBrains Mono (code only)
+- Layout: `.container-page` (max 72rem), `.section`, `.section-head`
+- Components: `.btn`, `.card`, `.icon`, `.icon-btn`, `.nav-link`
+- Radius: 0.5rem controls, 0.875rem cards
 
-**Lab Unity Server**
-
-Production backend for Lab Unity. The API lives at `/api/v1` and covers authentication, profiles, feed, marketplace, messaging, subscriptions, and admin tools.
-
-| | |
-|---|---|
-| Company | Lab Unity |
-| Website | [labunity.be](https://labunity.be/) |
-| Email | [info@labunity.be](mailto:info@labunity.be) |
-| Address | Chaussée de Bruxelles 176, 6040 Charleroi, Belgium |
+## Credits
+Brand icons from Simple Icons (CC0; logos remain their owners' trademarks).
+Fonts are under the SIL Open Font License (see `assets/fonts/`).
